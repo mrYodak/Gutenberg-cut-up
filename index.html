@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cut-Up Machine — Project Gutenberg</title>
+  <meta name="description" content="Generate literary cut-ups from a random page of a random Project Gutenberg book.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="desk">
+    <header class="masthead" aria-label="Application header">
+      <div class="masthead-brand">
+        <span class="masthead-mark" aria-hidden="true">&#9986;</span>
+        <div>
+          <h1 class="masthead-title">Cut-Up Sheet</h1>
+          <p class="masthead-subtitle">Random pages from Project Gutenberg, sliced &amp; reshuffled</p>
+        </div>
+      </div>
+
+      <div class="masthead-meta" id="corpus-status" aria-live="polite">
+        Indexing Project Gutenberg&hellip;
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Cut-up controls">
+      <div class="toolbar-group toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btn-recut" disabled>
+          Re-cut same page
+        </button>
+        <button type="button" class="btn" id="btn-another-page" title="Pick another random page from the same book" disabled>
+          Another page
+        </button>
+        <button type="button" class="btn" id="btn-new-book">
+          New random book
+        </button>
+      </div>
+
+      <div class="toolbar-divider" aria-hidden="true"></div>
+
+      <div class="toolbar-group toolbar-settings">
+        <div class="chunk-control" role="group" aria-label="Chunk size in words">
+          <span class="control-label">Chunk size</span>
+          <div class="stepper-pair">
+            <div class="stepper" title="Minimum words per chunk">
+              <button type="button" class="stepper-btn" id="min-dec" aria-label="Decrease minimum chunk size">&minus;</button>
+              <span class="stepper-val" id="min-val" aria-live="polite">2</span>
+              <button type="button" class="stepper-btn" id="min-inc" aria-label="Increase minimum chunk size">+</button>
+            </div>
+            <span class="stepper-dash" aria-hidden="true">&ndash;</span>
+            <div class="stepper" title="Maximum words per chunk">
+              <button type="button" class="stepper-btn" id="max-dec" aria-label="Decrease maximum chunk size">&minus;</button>
+              <span class="stepper-val" id="max-val" aria-live="polite">5</span>
+              <button type="button" class="stepper-btn" id="max-inc" aria-label="Increase maximum chunk size">+</button>
+            </div>
+          </div>
+          <span class="control-unit" id="chunk-summary">words</span>
+        </div>
+
+        <div class="view-toggle" role="group" aria-label="Text view mode">
+          <button type="button" class="toggle-btn is-active" id="btn-view-cutup" aria-pressed="true" disabled>
+            Cut-Up
+          </button>
+          <button type="button" class="toggle-btn" id="btn-view-original" aria-pressed="false" disabled>
+            Original Page
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="sheet-stage">
+      <article class="sheet" id="sheet" aria-live="polite">
+        <header class="sheet-header">
+          <div class="folio-bar">
+            <span class="folio-item" id="meta-id">Gutenberg &mdash;</span>
+            <span class="folio-stamp" id="mode-stamp">CUT-UP &middot; 2&ndash;5 WORDS</span>
+            <span class="folio-item folio-page" id="meta-page">Page &mdash; of &mdash;</span>
+          </div>
+
+          <div class="title-block">
+            <h2 class="book-title" id="meta-title">Pulling a volume from the stacks&hellip;</h2>
+            <p class="book-author" id="meta-author">&nbsp;</p>
+          </div>
+        </header>
+
+        <div class="sheet-rule" aria-hidden="true"></div>
+
+        <div class="sheet-body" id="sheet-body">
+          <div class="status-panel" id="status-panel" role="status">
+            <div class="typewriter-cursor" aria-hidden="true"></div>
+            <p class="status-message" id="status-message">Connecting to Project Gutenberg archive&hellip;</p>
+            <button type="button" class="btn btn-retry hidden" id="btn-retry">Try another book</button>
+          </div>
+
+          <div class="page-text hidden" id="page-text"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span class="sheet-stats" id="sheet-stats">&nbsp;</span>
+          <button type="button" class="btn-link hidden" id="btn-copy">Copy text</button>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="colophon">
+      <span>Source: <a href="https://huggingface.co/datasets/manu/project_gutenberg" target="_blank" rel="noopener noreferrer">manu/project_gutenberg</a> via Hugging Face Dataset Viewer API</span>
+      <span class="shortcuts" aria-label="Keyboard shortcuts">
+        Shortcuts: <kbd>R</kbd> re-cut &middot; <kbd>P</kbd> another page &middot; <kbd>B</kbd> new book &middot; <kbd>O</kbd> original
+      </span>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
